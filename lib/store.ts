@@ -20,6 +20,11 @@ export interface DailyLog {
     startedFrog: boolean;
   };
   morningBonusClaimed: boolean;
+  habitsBonusClaimed: boolean;
+  sleepBonusClaimed: boolean;
+  eveningReviewBonusClaimed: boolean;
+  beliefBonusClaimed: boolean;
+  frogBonusClaimed: boolean;
   habitsCompleted: {
     habitId: string;
     completed: boolean;
@@ -93,6 +98,7 @@ export interface AppState {
   evidenceWall: EvidenceEntry[];
   pivotLog: PivotLogEntry[];
   habits: Habit[];
+  personalizedQuotes: string[];
   
   // Actions
   updateUserProfile: (profile: Partial<UserProfile>) => void;
@@ -108,6 +114,7 @@ export interface AppState {
   addDeepWorkSession: (date: string, session: Omit<DailyLog['deepWorkSessions'][0], 'id'>) => void;
   updateDeepWorkSession: (date: string, id: string, data: Partial<DailyLog['deepWorkSessions'][0]>) => void;
   addXp: (date: string, amount: number) => void;
+  resetApp: () => void;
 }
 
 const defaultIdentityStatements = [
@@ -115,7 +122,35 @@ const defaultIdentityStatements = [
   'I am a focused student building toward GATE/JAM Biology.',
   'I am someone who does the hard thing when the easy thing is available.',
   'I am building a life where the people I love no longer struggle.',
-  'I am someone whose past does not determine his future — because I change it with my actions today.'
+  'I am someone whose past does not determine his future — because I change it with my actions today.',
+  'I am an executor, not just a planner.',
+  'I am capable of deep, unbroken focus.',
+  'I am someone who honors his commitments to himself.',
+  'I am becoming the strongest version of myself, day by day.',
+  'I am in control of my attention and my time.'
+];
+
+const personalizedQuotes = [
+  "The pain of discipline is less than the pain of regret.",
+  "Your future self is watching you right now through your choices.",
+  "Don't stop when you're tired. Stop when you're done.",
+  "Motivation gets you going, but discipline keeps you growing.",
+  "The only bad workout is the one that didn't happen.",
+  "Success is the sum of small efforts, repeated day in and day out.",
+  "You don't have to be extreme, just consistent.",
+  "What you do today can improve all your tomorrows.",
+  "Focus on the step in front of you, not the whole staircase.",
+  "Doubt kills more dreams than failure ever will.",
+  "The hard days are the best because that's when champions are made.",
+  "If it doesn't challenge you, it won't change you.",
+  "You are entirely up to you.",
+  "Make your future self proud.",
+  "Discipline is choosing between what you want now and what you want most.",
+  "Small daily improvements over time lead to stunning results.",
+  "The secret of your future is hidden in your daily routine.",
+  "Don't trade what you want most for what you want at the moment.",
+  "Action is the foundational key to all success.",
+  "You have to expect things of yourself before you can do them."
 ];
 
 const defaultEvidenceWall: EvidenceEntry[] = [
@@ -149,6 +184,11 @@ const createEmptyDailyLog = (date: string): DailyLog => ({
   frog: { title: '', time: '', location: '', status: 'not_started' },
   morningProtocol: { noPhone: false, sunlight: false, coldShower: false, ate: false, startedFrog: false },
   morningBonusClaimed: false,
+  habitsBonusClaimed: false,
+  sleepBonusClaimed: false,
+  eveningReviewBonusClaimed: false,
+  beliefBonusClaimed: false,
+  frogBonusClaimed: false,
   habitsCompleted: [],
   deepWorkSessions: [],
   eveningReview: { frogDone: false, breakdownNote: '', tomorrowFrog: '' },
@@ -171,6 +211,7 @@ export const useAppStore = create<AppState>()(
       evidenceWall: defaultEvidenceWall,
       pivotLog: [],
       habits: defaultHabits,
+      personalizedQuotes,
 
       updateUserProfile: (profile) => set((state) => ({ userProfile: { ...state.userProfile, ...profile } })),
       
@@ -272,6 +313,20 @@ export const useAppStore = create<AppState>()(
             }
           }
         };
+      }),
+
+      resetApp: () => set({
+        userProfile: {
+          name: 'Sumit',
+          avatar: '👨‍🎓',
+          journeyStartDate: format(new Date(), 'yyyy-MM-dd'),
+          currentPhase: 1,
+          identityStatements: defaultIdentityStatements,
+        },
+        dailyLogs: {},
+        evidenceWall: defaultEvidenceWall,
+        pivotLog: [],
+        habits: defaultHabits,
       }),
     }),
     {

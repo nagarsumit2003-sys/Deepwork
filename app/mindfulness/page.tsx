@@ -26,59 +26,59 @@ const PATTERNS: Record<ExerciseType, BreathingPattern> = {
 
 const COLOR_MAP = {
   blue: {
-    bg: 'bg-blue-50',
-    bg100: 'bg-blue-100',
-    bg600: 'bg-blue-600',
-    bg700: 'hover:bg-blue-700',
-    text600: 'text-blue-600',
-    text900: 'text-blue-900',
-    border: 'border-blue-500',
-    ring: 'ring-blue-500',
-    shadow: 'shadow-blue-200',
+    bg: 'bg-primary-light/10',
+    bg100: 'bg-primary-light/20',
+    bg600: 'bg-primary',
+    bg700: 'hover:bg-primary-hover',
+    text600: 'text-primary',
+    text900: 'text-gray-100',
+    border: 'border-primary/50',
+    ring: 'ring-primary/30',
+    shadow: 'shadow-[0_0_15px_rgba(232,98,26,0.2)]',
   },
   indigo: {
-    bg: 'bg-indigo-50',
-    bg100: 'bg-indigo-100',
-    bg600: 'bg-indigo-600',
-    bg700: 'hover:bg-indigo-700',
-    text600: 'text-indigo-600',
-    text900: 'text-indigo-900',
-    border: 'border-indigo-500',
-    ring: 'ring-indigo-500',
-    shadow: 'shadow-indigo-200',
+    bg: 'bg-primary-light/10',
+    bg100: 'bg-primary-light/20',
+    bg600: 'bg-primary',
+    bg700: 'hover:bg-primary-hover',
+    text600: 'text-primary',
+    text900: 'text-gray-100',
+    border: 'border-primary/50',
+    ring: 'ring-primary/30',
+    shadow: 'shadow-[0_0_15px_rgba(232,98,26,0.2)]',
   },
   amber: {
-    bg: 'bg-amber-50',
-    bg100: 'bg-amber-100',
-    bg600: 'bg-amber-600',
-    bg700: 'hover:bg-amber-700',
-    text600: 'text-amber-600',
-    text900: 'text-amber-900',
-    border: 'border-amber-500',
-    ring: 'ring-amber-500',
-    shadow: 'shadow-amber-200',
+    bg: 'bg-primary-light/10',
+    bg100: 'bg-primary-light/20',
+    bg600: 'bg-primary',
+    bg700: 'hover:bg-primary-hover',
+    text600: 'text-primary',
+    text900: 'text-gray-100',
+    border: 'border-primary/50',
+    ring: 'ring-primary/30',
+    shadow: 'shadow-[0_0_15px_rgba(232,98,26,0.2)]',
   },
   emerald: {
-    bg: 'bg-emerald-50',
-    bg100: 'bg-emerald-100',
-    bg600: 'bg-emerald-600',
-    bg700: 'hover:bg-emerald-700',
-    text600: 'text-emerald-600',
-    text900: 'text-emerald-900',
-    border: 'border-emerald-500',
-    ring: 'ring-emerald-500',
-    shadow: 'shadow-emerald-200',
+    bg: 'bg-primary-light/10',
+    bg100: 'bg-primary-light/20',
+    bg600: 'bg-primary',
+    bg700: 'hover:bg-primary-hover',
+    text600: 'text-primary',
+    text900: 'text-gray-100',
+    border: 'border-primary/50',
+    ring: 'ring-primary/30',
+    shadow: 'shadow-[0_0_15px_rgba(232,98,26,0.2)]',
   },
   teal: {
-    bg: 'bg-teal-50',
-    bg100: 'bg-teal-100',
-    bg600: 'bg-teal-600',
-    bg700: 'hover:bg-teal-700',
-    text600: 'text-teal-600',
-    text900: 'text-teal-900',
-    border: 'border-teal-500',
-    ring: 'ring-teal-500',
-    shadow: 'shadow-teal-200',
+    bg: 'bg-primary-light/10',
+    bg100: 'bg-primary-light/20',
+    bg600: 'bg-primary',
+    bg700: 'hover:bg-primary-hover',
+    text600: 'text-primary',
+    text900: 'text-gray-100',
+    border: 'border-primary/50',
+    ring: 'ring-primary/30',
+    shadow: 'shadow-[0_0_15px_rgba(232,98,26,0.2)]',
   }
 } as const;
 
@@ -194,18 +194,13 @@ export default function Mindfulness() {
   };
 
   return (
-    <div className={cn("p-4 space-y-6 pb-24 min-h-screen transition-colors duration-1000", 
-      selectedExercise === 'box' ? "bg-gradient-to-b from-blue-50 to-white" :
-      selectedExercise === 'relax' ? "bg-gradient-to-b from-indigo-50 to-white" :
-      selectedExercise === 'energy' ? "bg-gradient-to-b from-amber-50 to-white" :
-      "bg-gradient-to-b from-emerald-50 to-white"
-    )}>
+    <div className={cn("p-4 space-y-6 pb-24 min-h-screen transition-colors duration-1000 bg-background")}>
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center space-x-3">
-          <Link href="/more" className="p-2 bg-white rounded-full shadow-sm text-gray-600 hover:bg-gray-50">
+          <Link href="/more" className="p-2 bg-surface-hover rounded-full shadow-sm text-gray-400 hover:bg-border border border-border">
             <ArrowLeft className="w-5 h-5" />
           </Link>
-          <h1 className="text-2xl font-bold tracking-tight">Mindfulness</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-gray-100">Mindfulness</h1>
         </div>
       </div>
 
@@ -225,18 +220,18 @@ export default function Mindfulness() {
                 className={cn(
                   "p-4 rounded-2xl border text-left transition-all flex flex-col items-start space-y-2",
                   isSelected 
-                    ? `bg-white ${COLOR_MAP[info.color].border} shadow-md ring-1 ${COLOR_MAP[info.color].ring}` 
-                    : "bg-white/50 border-gray-200 hover:bg-white"
+                    ? `bg-surface ${COLOR_MAP[info.color].border} shadow-[0_0_10px_rgba(232,98,26,0.15)] ring-1 ${COLOR_MAP[info.color].ring}` 
+                    : "bg-surface-hover border-border hover:bg-border"
                 )}
               >
                 <div className={cn(
                   "p-2 rounded-xl",
-                  isSelected ? `${COLOR_MAP[info.color].bg100} ${COLOR_MAP[info.color].text600}` : "bg-gray-100 text-gray-500"
+                  isSelected ? `${COLOR_MAP[info.color].bg100} ${COLOR_MAP[info.color].text600}` : "bg-surface text-gray-500 border border-border"
                 )}>
                   <TypeIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className={cn("font-bold text-sm", isSelected ? COLOR_MAP[info.color].text900 : "text-gray-700")}>
+                  <h3 className={cn("font-bold text-sm", isSelected ? COLOR_MAP[info.color].text900 : "text-gray-400")}>
                     {info.title}
                   </h3>
                 </div>
@@ -247,9 +242,9 @@ export default function Mindfulness() {
       )}
 
       {selectedExercise === 'custom' && !isActive && showSettings && (
-        <div className="bg-white p-5 rounded-3xl border shadow-sm animate-in fade-in slide-in-from-top-4">
-          <h3 className="font-bold text-gray-900 mb-4 flex items-center">
-            <Settings2 className="w-4 h-4 mr-2 text-emerald-500" />
+        <div className="bg-surface p-5 rounded-3xl border border-border shadow-sm animate-in fade-in slide-in-from-top-4">
+          <h3 className="font-bold text-gray-100 mb-4 flex items-center">
+            <Settings2 className="w-4 h-4 mr-2 text-primary" />
             Custom Pattern (seconds)
           </h3>
           <div className="grid grid-cols-2 gap-4">
@@ -261,14 +256,14 @@ export default function Mindfulness() {
                 <div className="flex items-center space-x-2">
                   <button 
                     onClick={() => updateCustomPattern(key, customPattern[key] - 1)}
-                    className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200"
+                    className="w-8 h-8 rounded-full bg-surface-hover border border-border flex items-center justify-center text-gray-400 hover:bg-border hover:text-gray-200 transition-colors"
                   >
                     -
                   </button>
-                  <span className="w-8 text-center font-bold text-lg">{customPattern[key]}</span>
+                  <span className="w-8 text-center font-bold text-lg text-gray-200">{customPattern[key]}</span>
                   <button 
                     onClick={() => updateCustomPattern(key, customPattern[key] + 1)}
-                    className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200"
+                    className="w-8 h-8 rounded-full bg-surface-hover border border-border flex items-center justify-center text-gray-400 hover:bg-border hover:text-gray-200 transition-colors"
                   >
                     +
                   </button>
@@ -280,12 +275,12 @@ export default function Mindfulness() {
       )}
 
       {isActive && (
-        <div className="bg-white p-4 rounded-2xl border shadow-sm space-y-2 animate-in fade-in slide-in-from-top-2">
-          <div className="flex justify-between text-[10px] font-bold uppercase tracking-wider text-gray-400">
+        <div className="bg-surface p-4 rounded-2xl border border-border shadow-sm space-y-2 animate-in fade-in slide-in-from-top-2">
+          <div className="flex justify-between text-[10px] font-bold uppercase tracking-wider text-gray-500">
             <span>{state.phase}</span>
             <span>{state.timeLeft}s left</span>
           </div>
-          <div className="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
+          <div className="h-1.5 w-full bg-surface-hover rounded-full overflow-hidden border border-border">
             <motion.div 
               className={cn("h-full", COLOR_MAP[activeInfo.color].bg600)}
               initial={{ width: '100%' }}
@@ -297,15 +292,15 @@ export default function Mindfulness() {
         </div>
       )}
 
-      <div className="bg-white p-6 rounded-3xl border shadow-sm text-center relative overflow-hidden">
+      <div className="bg-surface p-6 rounded-3xl border border-border shadow-sm text-center relative overflow-hidden">
         {!isActive && (
           <div className="mb-6 animate-in fade-in">
             <div className={cn(`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 ${COLOR_MAP[activeInfo.color].bg100} ${COLOR_MAP[activeInfo.color].text600}`)}>
               <Icon className="w-8 h-8" />
             </div>
-            <h2 className="text-xl font-bold text-gray-900 mb-2">{activeInfo.title}</h2>
-            <p className="text-sm text-gray-500 mb-4">{activeInfo.desc}</p>
-            <div className="flex items-center justify-center space-x-2 text-xs font-bold text-gray-400 bg-gray-50 py-2 px-4 rounded-full inline-flex">
+            <h2 className="text-xl font-bold text-gray-100 mb-2">{activeInfo.title}</h2>
+            <p className="text-sm text-gray-400 mb-4">{activeInfo.desc}</p>
+            <div className="flex items-center justify-center space-x-2 text-xs font-bold text-gray-500 bg-surface-hover border border-border py-2 px-4 rounded-full inline-flex">
               <span>IN: {activePattern.inhale}s</span>
               <span>•</span>
               <span>HOLD: {activePattern.hold1}s</span>
@@ -363,7 +358,7 @@ export default function Mindfulness() {
             className={cn(
               "flex items-center justify-center w-full py-4 rounded-2xl font-bold text-lg transition-all shadow-lg",
               isActive 
-                ? "bg-red-50 text-red-600 hover:bg-red-100 shadow-none" 
+                ? "bg-red-950/30 text-red-500 hover:bg-red-900/50 border border-red-500/50 shadow-none" 
                 : `${COLOR_MAP[activeInfo.color].bg600} text-white ${COLOR_MAP[activeInfo.color].bg700} ${COLOR_MAP[activeInfo.color].shadow}`
             )}
           >

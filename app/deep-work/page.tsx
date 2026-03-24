@@ -99,36 +99,36 @@ export default function DeepWork() {
     if (sessionState !== 'active') return null;
     const elapsedMinutes = durationMinutes - (timeLeft / 60);
     
-    if (elapsedMinutes < 30) return { name: 'WARM-UP', desc: 'Push through — this discomfort is normal', color: 'text-amber-500', bg: 'bg-amber-50' };
-    if (elapsedMinutes < 75) return { name: 'PEAK ZONE', desc: 'You are in the zone', color: 'text-emerald-500', bg: 'bg-emerald-50' };
-    return { name: 'WIND-DOWN', desc: 'Finish current thought — rest soon', color: 'text-blue-500', bg: 'bg-blue-50' };
+    if (elapsedMinutes < 30) return { name: 'WARM-UP', desc: 'Push through — this discomfort is normal', color: 'text-amber-500', bg: 'bg-amber-950/30' };
+    if (elapsedMinutes < 75) return { name: 'PEAK ZONE', desc: 'You are in the zone', color: 'text-emerald-500', bg: 'bg-emerald-950/30' };
+    return { name: 'WIND-DOWN', desc: 'Finish current thought — rest soon', color: 'text-blue-500', bg: 'bg-blue-950/30' };
   };
 
   const phase = getPhase();
 
   if (sessionState === 'setup') {
     return (
-      <div className="p-4 space-y-6">
-        <div className="flex items-center justify-between border-b pb-4">
-          <h1 className="text-2xl font-bold tracking-tight">Deep Work</h1>
-          <Link href="/settings" className="p-2 bg-gray-100 rounded-full text-gray-600 hover:bg-gray-200">
+      <div className="p-4 space-y-6 pb-24">
+        <div className="flex items-center justify-between border-b border-border pb-4">
+          <h1 className="text-2xl font-bold tracking-tight text-gray-100">Deep Work</h1>
+          <Link href="/settings" className="p-2 bg-surface-hover rounded-full text-gray-400 hover:bg-border border border-border">
             <Settings className="w-5 h-5" />
           </Link>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border shadow-sm space-y-6">
+        <div className="bg-surface p-6 rounded-2xl border border-border shadow-sm space-y-6">
           <div>
-            <label className="block text-sm font-bold text-gray-700 mb-2">Session Goal (Specific Output)</label>
+            <label className="block text-sm font-bold text-gray-400 mb-2">Session Goal (Specific Output)</label>
             <textarea
               value={goal}
               onChange={(e) => setGoal(e.target.value)}
               placeholder="e.g., Solve 5 GATE genetics questions"
-              className="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none resize-none h-24"
+              className="w-full p-3 border border-border bg-surface-hover rounded-xl focus:ring-2 focus:ring-primary outline-none resize-none h-24 text-gray-100 placeholder:text-gray-600"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-gray-700 mb-2">Work Type</label>
+            <label className="block text-sm font-bold text-gray-400 mb-2">Work Type</label>
             <div className="grid grid-cols-2 gap-2">
               {(['GATE Study', 'Freelance', 'English Practice', 'Custom'] as WorkType[]).map((type) => (
                 <button
@@ -137,8 +137,8 @@ export default function DeepWork() {
                   className={cn(
                     "py-2 px-3 rounded-lg text-sm font-medium border transition-colors",
                     workType === type 
-                      ? "bg-blue-50 border-blue-200 text-blue-700" 
-                      : "bg-white border-gray-200 text-gray-600 hover:bg-gray-50"
+                      ? "bg-primary/20 border-primary/30 text-primary" 
+                      : "bg-surface-hover border-border text-gray-400 hover:bg-border hover:text-gray-200"
                   )}
                 >
                   {type}
@@ -148,27 +148,27 @@ export default function DeepWork() {
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-gray-700 mb-2">Duration (Minutes)</label>
+            <label className="block text-sm font-bold text-gray-400 mb-2">Duration (Minutes)</label>
             <input
               type="number"
               value={durationMinutes}
               onChange={(e) => setDurationMinutes(Number(e.target.value))}
               min={15}
               max={180}
-              className="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+              className="w-full p-3 border border-border bg-surface-hover rounded-xl focus:ring-2 focus:ring-primary outline-none text-gray-100"
             />
           </div>
 
-          <div className="bg-amber-50 border border-amber-200 p-4 rounded-xl flex items-start space-x-3">
-            <BellOff className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-            <p className="text-sm text-amber-800 font-medium">
+          <div className="bg-amber-950/30 border border-amber-500/30 p-4 rounded-xl flex items-start space-x-3">
+            <BellOff className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-amber-200/80 font-medium">
               Put your phone in another room now. Do not start until it is out of reach.
             </p>
           </div>
 
           <button
             onClick={startSession}
-            className="w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-lg shadow-md hover:bg-gray-800 transition-colors flex items-center justify-center"
+            className="w-full py-4 bg-primary text-white rounded-xl font-bold text-lg shadow-md hover:bg-primary-hover transition-colors flex items-center justify-center"
           >
             <Play className="w-5 h-5 mr-2 fill-current" />
             START SESSION
@@ -180,21 +180,21 @@ export default function DeepWork() {
 
   if (sessionState === 'active') {
     return (
-      <div className="fixed inset-0 bg-gray-900 text-white z-50 flex flex-col items-center justify-center p-6">
+      <div className="fixed inset-0 bg-background text-gray-100 z-50 flex flex-col items-center justify-center p-6">
         <div className="absolute top-8 left-8">
-          <button onClick={endEarly} className="text-gray-400 hover:text-white flex items-center text-sm font-medium">
+          <button onClick={endEarly} className="text-gray-500 hover:text-gray-300 flex items-center text-sm font-medium transition-colors">
             <ArrowLeft className="w-4 h-4 mr-1" /> End Early
           </button>
         </div>
 
         <div className="text-center space-y-8 w-full max-w-sm">
           <div>
-            <h2 className="text-gray-400 text-sm font-bold uppercase tracking-widest mb-2">Current Goal</h2>
-            <p className="text-xl font-medium">{goal}</p>
+            <h2 className="text-gray-500 text-sm font-bold uppercase tracking-widest mb-2">Current Goal</h2>
+            <p className="text-xl font-medium text-gray-200">{goal}</p>
           </div>
 
           <div className="py-12">
-            <div className="text-8xl font-black tracking-tighter tabular-nums">
+            <div className="text-8xl font-black tracking-tighter tabular-nums text-primary">
               {formatTime(timeLeft)}
             </div>
           </div>
@@ -208,9 +208,9 @@ export default function DeepWork() {
 
           <button
             onClick={handleSessionComplete}
-            className="w-full py-4 bg-white text-gray-900 rounded-xl font-bold shadow-lg hover:bg-gray-100 transition-colors flex items-center justify-center"
+            className="w-full py-4 bg-surface text-gray-100 border border-border rounded-xl font-bold shadow-lg hover:bg-surface-hover transition-colors flex items-center justify-center"
           >
-            <CheckCircle2 className="w-5 h-5 mr-2" />
+            <CheckCircle2 className="w-5 h-5 mr-2 text-primary" />
             MARK COMPLETE
           </button>
         </div>
@@ -220,25 +220,25 @@ export default function DeepWork() {
 
   if (sessionState === 'recovery') {
     return (
-      <div className="fixed inset-0 bg-blue-900 text-white z-50 flex flex-col items-center justify-center p-6">
+      <div className="fixed inset-0 bg-blue-950 text-white z-50 flex flex-col items-center justify-center p-6">
         <div className="text-center space-y-8 w-full max-w-sm">
           <div>
-            <h2 className="text-blue-300 text-sm font-bold uppercase tracking-widest mb-2">Recovery Phase</h2>
+            <h2 className="text-blue-400 text-sm font-bold uppercase tracking-widest mb-2">Recovery Phase</h2>
             <p className="text-2xl font-bold">Rest. Walk. No phone.</p>
-            <p className="text-blue-200 mt-4 leading-relaxed">
+            <p className="text-blue-200/80 mt-4 leading-relaxed">
               Let your brain consolidate. Don't open social media — it erases the consolidation.
             </p>
           </div>
 
           <div className="py-8">
-            <div className="text-7xl font-black tracking-tighter tabular-nums text-blue-100">
+            <div className="text-7xl font-black tracking-tighter tabular-nums text-blue-200">
               {formatTime(timeLeft)}
             </div>
           </div>
 
           <button
             onClick={() => setSessionState('completed')}
-            className="w-full py-4 bg-blue-800 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors"
+            className="w-full py-4 bg-blue-900 border border-blue-800 text-blue-100 rounded-xl font-bold hover:bg-blue-800 transition-colors"
           >
             DISMISS
           </button>
@@ -248,20 +248,20 @@ export default function DeepWork() {
   }
 
   return (
-    <div className="p-4 space-y-6 flex flex-col items-center justify-center min-h-[80vh]">
-      <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-4">
+    <div className="p-4 space-y-6 flex flex-col items-center justify-center min-h-[80vh] pb-24">
+      <div className="w-20 h-20 bg-primary/20 text-primary rounded-full flex items-center justify-center mb-4 border border-primary/30">
         <CheckCircle2 className="w-10 h-10" />
       </div>
-      <h1 className="text-3xl font-black text-center">Session Complete!</h1>
-      <p className="text-gray-500 text-center max-w-xs">
+      <h1 className="text-3xl font-black text-center text-gray-100">Session Complete!</h1>
+      <p className="text-gray-400 text-center max-w-xs">
         Great job. Your session has been logged and added to your Evidence Wall.
       </p>
-      <div className="bg-amber-50 text-amber-700 px-4 py-2 rounded-full font-bold flex items-center">
+      <div className="bg-primary/20 text-primary border border-primary/30 px-4 py-2 rounded-full font-bold flex items-center">
         +40 XP Earned
       </div>
       <button
         onClick={() => setSessionState('setup')}
-        className="mt-8 px-8 py-3 bg-gray-900 text-white rounded-xl font-bold hover:bg-gray-800 transition-colors"
+        className="mt-8 px-8 py-3 bg-surface border border-border text-gray-100 rounded-xl font-bold hover:bg-surface-hover transition-colors"
       >
         Done
       </button>
